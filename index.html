@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>作業負荷評価アンケート (NASA-TLX)</title>
+  <style>
+    body { font-family: sans-serif; background-color: #f5f7fa; margin: 0; padding: 20px; color: #333; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    h1 { text-align: center; color: #2c3e50; font-size: 24px; margin-bottom: 30px; }
+    .student-id-box { text-align: center; margin-bottom: 40px; }
+    .student-id-box input { padding: 15px; font-size: 18px; width: 80%; max-width: 300px; border: 2px solid #bdc3c7; border-radius: 8px; text-align: center; }
+    
+    .question-card { background: #fafafa; border: 1px solid #eee; padding: 20px; border-radius: 8px; margin-bottom: 25px; }
+    .q-title { font-size: 18px; font-weight: bold; color: #2980b9; margin-top: 0; margin-bottom: 10px; border-bottom: 2px solid #3498db; display: inline-block; padding-bottom: 5px; }
+    .q-desc { font-size: 15px; line-height: 1.6; color: #555; margin-bottom: 20px; }
+    
+    .slider-wrap { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .label { font-size: 14px; font-weight: bold; color: #7f8c8d; width: 90px; text-align: center; }
+    
+    /* iPadで押しやすいスライダーのデザイン */
+    input[type="range"] { flex-grow: 1; -webkit-appearance: none; height: 12px; background: #dfe6e9; border-radius: 6px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #3498db; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    
+    .submit-btn { display: block; width: 100%; max-width: 400px; margin: 40px auto 0; padding: 18px; font-size: 20px; font-weight: bold; color: white; background-color: #27ae60; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .submit-btn:active { transform: translateY(2px); box-shadow: none; }
+    #status { text-align: center; margin-top: 20px; font-weight: bold; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>作業負荷評価アンケート (NASA-TLX)</h1>
+    
+    <div class="student-id-box">
+      <input type="text" id="studentId" placeholder="被験者IDを入力">
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">1. 精神的欲求 (Mental Demand)</h2>
+      <p class="q-desc">どの程度の精神的・知覚的活動（考える、決める、計算する、記憶する、見る、探すなど）を必要としましたか。課題はやさしかったですか、難しかったですか。単純でしたか、複雑でしたか。正確さが求められましたか、大まかでよかったですか。</p>
+      <div class="slider-wrap">
+        <span class="label">非常に小さい</span>
+        <input type="range" id="mental" min="0" max="100" step="5" value="50">
+        <span class="label">非常に大きい</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">2. 身体的欲求 (Physical Demand)</h2>
+      <p class="q-desc">どの程度の身体的活動（押す、引く、回す、制御する、歩くなど）を必要としましたか。課題は楽でしたか、きつかったですか。ゆっくりできましたか、きびきびやらなければなりませんでしたか。休めましたか、骨が折れましたか。</p>
+      <div class="slider-wrap">
+        <span class="label">非常に小さい</span>
+        <input type="range" id="physical" min="0" max="100" step="5" value="50">
+        <span class="label">非常に大きい</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">3. 時間的切迫感 (Temporal Demand)</h2>
+      <p class="q-desc">課題のペースや課題が発生する頻度のために、どの程度時間的な切迫感を感じましたか。ペースはゆっくりとして余裕がありましたか、それとも速くて余裕がありませんでしたか。</p>
+      <div class="slider-wrap">
+        <span class="label">非常に小さい</span>
+        <input type="range" id="temporal" min="0" max="100" step="5" value="50">
+        <span class="label">非常に大きい</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">4. 作業成績 (Performance)</h2>
+      <p class="q-desc">実験者が設定した（あるいはあなた自身が設定した）課題の目標を、どの程度達成できたと思いますか。目標を達成するうえで、自分の成績にどの程度満足していますか。</p>
+      <div class="slider-wrap">
+        <span class="label" style="color:#c0392b;">非常に良い</span>
+        <input type="range" id="performance" min="0" max="100" step="5" value="50">
+        <span class="label" style="color:#c0392b;">非常に悪い</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">5. 努力 (Effort)</h2>
+      <p class="q-desc">あなたの作業成績のレベルを達成・維持するために、精神的・身体的にどの程度一生懸命に作業しなければなりませんでしたか。</p>
+      <div class="slider-wrap">
+        <span class="label">非常に小さい</span>
+        <input type="range" id="effort" min="0" max="100" step="5" value="50">
+        <span class="label">非常に大きい</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-title">6. フラストレーション (Frustration Level)</h2>
+      <p class="q-desc">課題の作業中に、どの程度、不安、落胆、いらいら、ストレス、悩みを感じましたか。あるいは逆に、どの程度、安心、満足、リラックス、自己満足を感じましたか。</p>
+      <div class="slider-wrap">
+        <span class="label">非常に小さい</span>
+        <input type="range" id="frustration" min="0" max="100" step="5" value="50">
+        <span class="label">非常に大きい</span>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitNASA()">回答を送信する</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    // ★★★★ ここに、新しく発行したGASのURLを貼り付けます ★★★★
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxPp0O2tXCBoVZ2TVl-nqMi8Z71BrgUdHmQdWvZBAXcRybjOsdXyPoXPBXc01VTMw6O/exec';
+
+    function submitNASA() {
+      const studentId = document.getElementById('studentId').value;
+      if (!studentId) {
+        alert("被験者IDを入力してください！");
+        return;
+      }
+
+      document.getElementById('status').innerText = "送信中...";
+      document.getElementById('status').style.color = "#333";
+
+      const results = {
+        studentId: studentId,
+        mental: document.getElementById('mental').value,
+        physical: document.getElementById('physical').value,
+        temporal: document.getElementById('temporal').value,
+        performance: document.getElementById('performance').value,
+        effort: document.getElementById('effort').value,
+        frustration: document.getElementById('frustration').value
+      };
+
+      fetch(GAS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(results)
+      })
+      .then(() => {
+        document.getElementById('status').innerText = "✅ 送信が完了しました！ありがとうございました。";
+        document.getElementById('status').style.color = "#27ae60";
+        // 連続で回答できるように、ID以外を真ん中(50)にリセットする
+        const sliders = document.querySelectorAll('input[type="range"]');
+        sliders.forEach(slider => slider.value = 50);
+      })
+      .catch((error) => {
+        document.getElementById('status').innerText = "❌ エラー: 送信に失敗しました。";
+        document.getElementById('status').style.color = "#c0392b";
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>
